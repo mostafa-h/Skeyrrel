@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (not released yet)
+## 0.2.0
 
 **This is a preview.** The files are unsigned, so Windows may warn before running them. Compare
 them with `SHA256SUMS.txt`, and try Skeyrrel on unimportant text first.
@@ -19,9 +19,6 @@ them with `SHA256SUMS.txt`, and try Skeyrrel on unimportant text first.
 
 ### App
 
-- The original project is named only in the license, which is in every download and on the
-  About page. Its old build records (`docs/upstream`) were removed: they did not describe
-  Skeyrrel builds.
 - New logo: a squirrel holding a keyboard key.
 - New Settings window: light, dark and high contrast, in English and Persian.
 - Shortcuts can be changed, and unsafe ones are refused with a reason.

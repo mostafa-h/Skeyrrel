@@ -15,7 +15,7 @@ selected, select the text and press the shortcut to convert it to another layout
 
 ## Install
 
-There is no release yet. When there is, choose one of these:
+Choose one from the [releases page](https://github.com/mostafa-h/Skeyrrel/releases):
 
 | Download | Size | Needs |
 | --- | --- | --- |

@@ -110,24 +110,28 @@ jobs:
       - run: ./packaging/build.ps1
       - name: Install, update, remove and start
         run: ./tools/installer-checks.ps1 artifacts
+      # Uploaded one by one, as they are: GitHub would otherwise put each in another ZIP.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: skeyrrel-installer
-          path: |
-            artifacts/*.exe
-            artifacts/SHA256SUMS.txt
+          path: artifacts/*.exe
+          archive: false
+          if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: skeyrrel-portable
-          path: |
-            artifacts/*-win-x64.zip
-            artifacts/SHA256SUMS.txt
+          path: artifacts/*-win-x64.zip
+          archive: false
+          if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: skeyrrel-portable-small-needs-dotnet10
-          path: |
-            artifacts/*-needs-dotnet10.zip
-            artifacts/SHA256SUMS.txt
+          path: artifacts/*-needs-dotnet10.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: artifacts/SHA256SUMS.txt
+          archive: false
+          if-no-files-found: error
           retention-days: 7
