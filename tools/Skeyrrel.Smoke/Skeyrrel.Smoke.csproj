@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup><Using Include="System.IO" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="..\..\src\Skeyrrel.App\Skeyrrel.App.csproj" /></ItemGroup>
+</Project>

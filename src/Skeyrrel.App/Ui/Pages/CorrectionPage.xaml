@@ -1,0 +1,52 @@
+<UserControl x:Class="Skeyrrel.App.Ui.Pages.CorrectionPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:Skeyrrel.App.Ui"
+             Focusable="False">
+    <StackPanel>
+        <TextBlock Text="{Binding T.Correction}" Style="{StaticResource PageTitle}" />
+        <ui:SettingRow Title="{Binding T.ScopeTitle}">
+            <ComboBox ItemsSource="{Binding Scopes}" SelectedItem="{Binding Scope}" MinWidth="220" />
+        </ui:SettingRow>
+        <ui:SettingRow Title="{Binding T.SwitchTitle}" Description="{Binding T.SwitchDescription}">
+            <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding SwitchesLayout}" />
+        </ui:SettingRow>
+
+        <TextBlock Text="{Binding T.ProgramsTitle}" Style="{StaticResource SectionTitle}" />
+        <TextBlock Text="{Binding T.ProgramsDescription}" Style="{StaticResource Subtle}" Margin="0,0,0,8" />
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <ItemsControl ItemsSource="{Binding Programs}" Focusable="False">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="{DynamicResource AppCardBorder}" BorderThickness="1" CornerRadius="6" Padding="10,2,2,2" Margin="0,0,8,8">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                    <Button Command="{Binding Remove}" AutomationProperties.Name="{Binding RemoveLabel}" ToolTip="{Binding RemoveLabel}" Padding="6" BorderThickness="0" Background="Transparent">
+                                        <TextBlock Text="&#xE711;" Style="{StaticResource IconText}" FontSize="10" />
+                                    </Button>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <DockPanel Margin="0,4,0,0">
+                    <Button DockPanel.Dock="Right" Content="{Binding T.Add}" Command="{Binding AddProgram}" Margin="8,0,0,0" />
+                    <TextBox Text="{Binding NewProgram, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{Binding T.ProgramsNew}">
+                        <TextBox.InputBindings><KeyBinding Key="Return" Command="{Binding AddProgram}" /></TextBox.InputBindings>
+                    </TextBox>
+                </DockPanel>
+                <TextBlock Text="{Binding T.ProgramsNew}" Style="{StaticResource Subtle}" Margin="0,4,0,0" />
+            </StackPanel>
+        </Border>
+
+        <TextBlock Text="{Binding T.Advanced}" Style="{StaticResource SectionTitle}" />
+        <ui:SettingRow Title="{Binding T.CopyWaitTitle}" Description="{Binding T.CopyWaitDescription}">
+            <ComboBox ItemsSource="{Binding CopyWaits}" SelectedItem="{Binding CopyWait}" MinWidth="120" />
+        </ui:SettingRow>
+        <ui:SettingRow Title="{Binding T.RepeatTitle}" Description="{Binding T.RepeatDescription}">
+            <ComboBox ItemsSource="{Binding RepeatTimes}" SelectedItem="{Binding RepeatTime}" MinWidth="120" />
+        </ui:SettingRow>
+    </StackPanel>
+</UserControl>

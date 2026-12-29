@@ -1,0 +1,28 @@
+Skeyrrel 0.2 preview
+
+1. Extract the portable ZIP into a folder, then run Skeyrrel.exe.
+2. Select incorrectly typed text and press Ctrl+Shift+F11.
+3. Double-click the green squirrel in the Windows notification area for Settings.
+   The icon may be under the hidden-icons arrow. Starting Skeyrrel again also
+   opens Settings. Changes apply at once.
+
+No selection: nothing happens, unless you choose otherwise in Settings.
+Repeat within 5 seconds: next layout, then original. If the correction is no
+longer right before the caret, nothing changes. Use Undo in your editor.
+
+Startup is opt-in. Settings: %APPDATA%\Skeyrrel\settings.json
+Needs 64-bit Windows. The ZIP named "needs-dotnet10" is much smaller, but
+needs the .NET 10 Desktop Runtime (x64) from Microsoft:
+https://dotnet.microsoft.com/download/dotnet/10.0
+The other downloads include it.
+These preview builds are unsigned. Validate SHA256SUMS.txt from the same release.
+
+Some programs need the clipboard. Its previous contents are put back, but
+clipboard history may keep the text a program copied. Results are plain text.
+
+MIT license. See the LICENSE file.
+
+Documentation:
+https://github.com/mostafa-h/Skeyrrel
+
+Please test in your editor before using on important text.

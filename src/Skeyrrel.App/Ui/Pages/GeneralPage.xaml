@@ -1,0 +1,36 @@
+<UserControl x:Class="Skeyrrel.App.Ui.Pages.GeneralPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:Skeyrrel.App.Ui"
+             Focusable="False" x:Name="Page">
+    <StackPanel>
+        <TextBlock Text="{Binding T.General}" Style="{StaticResource PageTitle}" />
+        <ui:SettingRow Title="{Binding T.OnTitle}" Description="{Binding T.OnDescription}">
+            <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding IsOn}" />
+        </ui:SettingRow>
+        <ui:ShortcutBox Title="{Binding DataContext.T.ShortcutTitle, ElementName=Page}" Description="{Binding DataContext.T.ShortcutDescription, ElementName=Page}" DataContext="{Binding Shortcut}" x:Name="ShortcutCard" />
+        <ui:ShortcutBox Title="{Binding DataContext.T.UndoTitle, ElementName=Page}" Description="{Binding DataContext.T.UndoDescription, ElementName=Page}" DataContext="{Binding Undo}" x:Name="UndoCard" />
+        <ui:SettingRow Title="{Binding T.StartupTitle}" Description="{Binding StartupText}" Margin="0,16,0,0">
+            <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding StartsWithWindows}" />
+        </ui:SettingRow>
+        <Button Content="{Binding T.OpenStartupApps}" Command="{Binding OpenStartupApps}" Margin="0,4,0,8" HorizontalAlignment="Left">
+            <Button.Style>
+                <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsStartupBlocked}" Value="True"><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+        </Button>
+        <ui:SettingRow Title="{Binding T.NotificationsTitle}" Description="{Binding T.NotificationsDescription}">
+            <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding Notifications}" />
+        </ui:SettingRow>
+        <ui:SettingRow Title="{Binding T.ThemeTitle}">
+            <ComboBox ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}" MinWidth="180" />
+        </ui:SettingRow>
+        <ui:SettingRow Title="{Binding T.LanguageTitle}" Description="{Binding T.LanguageDescription}">
+            <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}" MinWidth="180" />
+        </ui:SettingRow>
+    </StackPanel>
+</UserControl>

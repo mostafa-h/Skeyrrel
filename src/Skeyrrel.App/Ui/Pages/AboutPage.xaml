@@ -1,0 +1,27 @@
+<UserControl x:Class="Skeyrrel.App.Ui.Pages.AboutPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:Skeyrrel.App.Ui"
+             Focusable="False">
+    <StackPanel>
+        <TextBlock Text="{Binding T.About}" Style="{StaticResource PageTitle}" />
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="Skeyrrel" FontSize="20" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Version}" Style="{StaticResource Subtle}" />
+                <TextBlock Text="{Binding T.AboutText}" TextWrapping="Wrap" Margin="0,12,0,0" />
+                <TextBlock Text="{Binding T.Components}" Style="{StaticResource Subtle}" Margin="0,12,0,0" />
+                <WrapPanel Margin="0,12,0,0">
+                    <Button Content="{Binding T.ProjectOpen}" Command="{Binding OpenProject}" />
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+        <ui:SettingRow Title="{Binding T.UpdatesTitle}" Description="{Binding T.UpdatesDescription}">
+            <Button Content="{Binding T.UpdatesOpen}" Command="{Binding OpenReleases}" AutomationProperties.Name="{Binding T.UpdatesOpen}" />
+        </ui:SettingRow>
+        <Expander Header="{Binding T.License}" Margin="0,4,0,0" HorizontalAlignment="Stretch">
+            <TextBox Text="{Binding LicenseText, Mode=OneTime}" IsReadOnly="True" TextWrapping="Wrap" FlowDirection="LeftToRight" FontSize="12"
+                     BorderThickness="0" Background="Transparent" AutomationProperties.Name="{Binding T.License}" />
+        </Expander>
+    </StackPanel>
+</UserControl>

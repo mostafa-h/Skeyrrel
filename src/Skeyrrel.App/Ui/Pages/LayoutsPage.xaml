@@ -1,0 +1,45 @@
+<UserControl x:Class="Skeyrrel.App.Ui.Pages.LayoutsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:Skeyrrel.App.Ui"
+             Focusable="False">
+    <StackPanel>
+        <TextBlock Text="{Binding T.Layouts}" Style="{StaticResource PageTitle}" />
+        <TextBlock Text="{Binding T.LayoutsDescription}" Style="{StaticResource Subtle}" Margin="0,-12,0,16" />
+        <ItemsControl ItemsSource="{Binding LayoutRows}" Focusable="False" x:Name="Rows">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding IsUsed}" AutomationProperties.Name="{Binding UseLabel}" Margin="16,0,0,0" />
+                            <Button DockPanel.Dock="Right" Command="{Binding Down}" Click="OnMoved" Tag="Down" AutomationProperties.Name="{Binding DownLabel}" ToolTip="{Binding DownLabel}" Margin="4,0,0,0" Padding="8,6">
+                                <TextBlock Text="&#xE74B;" Style="{StaticResource IconText}" FontSize="12" />
+                            </Button>
+                            <Button DockPanel.Dock="Right" Command="{Binding Up}" Click="OnMoved" Tag="Up" AutomationProperties.Name="{Binding UpLabel}" ToolTip="{Binding UpLabel}" Padding="8,6">
+                                <TextBlock Text="&#xE74A;" Style="{StaticResource IconText}" FontSize="12" />
+                            </Button>
+                            <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                        </DockPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ui:StatusText Text="{Binding LayoutProblem}" Severity="Caution" Margin="0,8,0,0" />
+        <Button Content="{Binding T.OpenLanguageSettings}" Command="{Binding OpenLanguageSettings}" HorizontalAlignment="Left" Margin="0,8,0,0" />
+
+        <TextBlock Text="{Binding T.TryTitle}" Style="{StaticResource SectionTitle}" />
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <!-- The borders keep each text on its own side, whatever direction the window has. -->
+                <TextBlock Text="{Binding T.TryInput}" Style="{StaticResource Subtle}" Margin="0,0,0,4" />
+                <Border FlowDirection="LeftToRight"><TextBox Text="{Binding TryInput, UpdateSourceTrigger=PropertyChanged}" FlowDirection="{Binding TryInputDirection}" FontSize="18" AutomationProperties.Name="{Binding T.TryInput}" /></Border>
+                <TextBlock Text="{Binding T.TryOutput}" Style="{StaticResource Subtle}" Margin="0,12,0,4" />
+                <Border FlowDirection="LeftToRight"><TextBox Text="{Binding TryOutput, Mode=OneWay}" IsReadOnly="True" FlowDirection="{Binding TryOutputDirection}" FontSize="18" AutomationProperties.Name="{Binding T.TryOutput}" /></Border>
+                <DockPanel Margin="0,12,0,0">
+                    <Button DockPanel.Dock="Right" Content="{Binding T.TryNext}" Command="{Binding NextResult}" VerticalAlignment="Top" Margin="16,0,0,0" />
+                    <ui:StatusText Text="{Binding TryStatus}" VerticalAlignment="Center" />
+                </DockPanel>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

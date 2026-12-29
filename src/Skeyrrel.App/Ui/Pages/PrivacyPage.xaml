@@ -1,0 +1,27 @@
+<UserControl x:Class="Skeyrrel.App.Ui.Pages.PrivacyPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:Skeyrrel.App.Ui"
+             Focusable="False">
+    <StackPanel>
+        <TextBlock Text="{Binding T.Privacy}" Style="{StaticResource PageTitle}" />
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="{Binding T.PrivacyTextTitle}" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding T.PrivacyText}" Style="{StaticResource Subtle}" Margin="0,4,0,16" />
+                <TextBlock Text="{Binding T.PrivacyMemoryTitle}" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding T.PrivacyMemory}" Style="{StaticResource Subtle}" Margin="0,4,0,16" />
+                <TextBlock Text="{Binding T.PrivacyClipboardTitle}" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding T.PrivacyClipboard}" Style="{StaticResource Subtle}" Margin="0,4,0,0" />
+            </StackPanel>
+        </Border>
+        <ui:SettingRow Title="{Binding T.LogTitle}" Description="{Binding T.LogDescription}" Margin="0,16,0,0">
+            <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding KeepsLog}" />
+        </ui:SettingRow>
+        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+            <Button Content="{Binding T.LogOpen}" Command="{Binding OpenLogFolder}" Margin="0,0,8,0" />
+            <Button Content="{Binding T.LogDelete}" Command="{Binding DeleteLog}" />
+        </StackPanel>
+        <ui:StatusText Text="{Binding LogStatus}" Margin="0,8,0,0" />
+    </StackPanel>
+</UserControl>

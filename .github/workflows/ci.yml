@@ -1,0 +1,133 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+
+jobs:
+  core:
+    name: Core tests (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - run: dotnet restore tests/Skeyrrel.Core.Tests --locked-mode
+      - run: dotnet test tests/Skeyrrel.Core.Tests -c Release --no-restore
+
+  windows:
+    name: All tests (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Add German and Persian keyboards
+        run: Set-WinUserLanguageList -LanguageList en-US, de-DE, fa-IR -Force
+      - run: dotnet restore Skeyrrel.sln --locked-mode
+      - name: Fail on known vulnerable packages
+        run: |
+          $report = dotnet list Skeyrrel.sln package --vulnerable --include-transitive | Out-String
+          Write-Host $report
+          if ($LASTEXITCODE -ne 0 -or $report -match 'has the following vulnerable packages') { exit 1 }
+      - run: dotnet build Skeyrrel.sln -c Release --no-restore
+      - run: dotnet test Skeyrrel.sln -c Release --no-build
+      - name: Install VS Code
+        run: choco install vscode -y --no-progress | Select-Object -Last 3
+      - name: Take pictures of the interface
+        run: |
+          $run = Start-Process tools/Skeyrrel.Smoke/bin/Release/net10.0-windows/Skeyrrel.Smoke.exe -ArgumentList 'baseline/pictures', '--pictures' -Wait -PassThru
+          if (Test-Path baseline/pictures/error.txt) { Get-Content baseline/pictures/error.txt }
+          if ($run.ExitCode -ne 0) { throw 'Pictures failed.' }
+      - name: Correct text in a test window
+        if: ${{ !cancelled() }}
+        timeout-minutes: 5
+        run: tools/desktop-checks.ps1 baseline/desktop.json
+      - name: Correct text in real programs
+        if: ${{ !cancelled() }}
+        timeout-minutes: 10
+        run: tools/desktop-checks.ps1 baseline/programs.json -Programs
+      - name: Record layouts and idle use
+        if: ${{ !cancelled() }}
+        run: ./tools/baseline.ps1 -OutputDirectory baseline
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: baseline
+          path: baseline
+          if-no-files-found: ignore
+          retention-days: 14
+
+  endurance:
+    name: Endurance (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Add German and Persian keyboards
+        run: Set-WinUserLanguageList -LanguageList en-US, de-DE, fa-IR -Force
+      - run: dotnet build tools/Skeyrrel.Smoke -c Release
+      - run: tools/desktop-checks.ps1 endurance.json -Endurance
+
+  package:
+    name: Installer and portable build
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Add German and Persian keyboards
+        run: Set-WinUserLanguageList -LanguageList en-US, de-DE, fa-IR -Force
+      - run: ./packaging/build.ps1
+      - name: Install, update, remove and start
+        run: ./tools/installer-checks.ps1 artifacts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: skeyrrel-installer
+          path: |
+            artifacts/*.exe
+            artifacts/SHA256SUMS.txt
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: skeyrrel-portable
+          path: |
+            artifacts/*-win-x64.zip
+            artifacts/SHA256SUMS.txt
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: skeyrrel-portable-small-needs-dotnet10
+          path: |
+            artifacts/*-needs-dotnet10.zip
+            artifacts/SHA256SUMS.txt
+          retention-days: 7

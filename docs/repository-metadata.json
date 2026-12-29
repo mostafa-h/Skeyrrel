@@ -1,0 +1,10 @@
+{
+  "name": "Skeyrrel",
+  "description": "Fix text typed with the wrong keyboard layout on Windows. Multilingual correction using installed layout tables, a global hotkey, and offline processing.",
+  "topics": [
+    "keyboard-layout", "keyboard-layout-fixer", "wrong-keyboard-layout", "layout-converter",
+    "windows", "multilingual", "persian", "farsi", "russian", "text-correction", "hotkey",
+    "productivity", "offline", "tray-app", "csharp", "dotnet", "wpf", "rtl", "open-source"
+  ],
+  "homepage": "https://github.com/mostafa-h/Skeyrrel#readme"
+}

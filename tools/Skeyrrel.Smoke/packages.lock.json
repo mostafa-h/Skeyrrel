@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0-windows7.0": {
+      "Skeyrrel": {
+        "type": "Project",
+        "dependencies": {
+          "Skeyrrel.Core": "[0.1.1, )"
+        }
+      },
+      "skeyrrel.core": {
+        "type": "Project"
+      }
+    }
+  }
+}

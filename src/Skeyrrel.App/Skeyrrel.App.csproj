@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- WPF draws the windows. Windows Forms supplies the tray icon and message loop. -->
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>Skeyrrel</AssemblyName>
+    <RootNamespace>Skeyrrel.App</RootNamespace>
+    <ApplicationIcon>Assets\skeyrrel.ico</ApplicationIcon>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Skeyrrel.Core\Skeyrrel.Core.csproj" />
+    <!-- Both frameworks have a Button and an Application, so each file names the one it uses. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Using Include="System.IO" />
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="Skeyrrel.App.LICENSE" />
+    <InternalsVisibleTo Include="Skeyrrel.App.Tests" />
+    <InternalsVisibleTo Include="Skeyrrel.Smoke" />
+    <EmbeddedResource Include="Assets\*.ico" />
+  </ItemGroup>
+</Project>
